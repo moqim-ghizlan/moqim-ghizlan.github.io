@@ -118,3 +118,33 @@ langOptions.forEach(option => {
         langDropdown.classList.remove('open');
     });
 });
+
+// ================================
+// PREMIUM SCROLL REVEALS
+// ================================
+const revealTargets = document.querySelectorAll(
+    'section h2, .experience-item, .formation-item, .skill-category, .project-category, .language-item'
+);
+
+document.body.classList.add('reveal-ready');
+
+if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -8% 0px'
+    });
+
+    revealTargets.forEach((target, index) => {
+        target.style.transitionDelay = `${Math.min(index % 8, 6) * 55}ms`;
+        revealObserver.observe(target);
+    });
+} else {
+    revealTargets.forEach(target => target.classList.add('is-visible'));
+}

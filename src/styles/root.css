@@ -1,45 +1,48 @@
 /* ===============================
    FONT & ROOT VARIABLES
 =============================== */
-@import url('https://fonts.googleapis.com/css2?family=Playpen+Sans+Deva:wght@400;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
 
 :root {
-    /* Colors */
-    --text: #060405;
-    --background: #fbf8fa;
-    --primary: #4e3f48;
-    --secondary: #c4afa3;
-    --accent: #b5a98b;
+    --text: #eaf7ff;
+    --muted: #98a8b8;
+    --background: #061014;
+    --surface: rgba(9, 22, 30, 0.72);
+    --surface-strong: rgba(12, 29, 39, 0.92);
+    --primary: #54f5d6;
+    --secondary: #7c5cff;
+    --accent: #ffcf5a;
+    --line: rgba(177, 244, 255, 0.16);
+    --danger-glow: rgba(255, 90, 145, 0.22);
 
-    /* Navbar */
-    --navbar-bg: rgba(251, 248, 250, 0.85);
-    --navbar-bg-scrolled: rgba(251, 248, 250, 0.95);
+    --navbar-bg: rgba(4, 12, 17, 0.62);
+    --navbar-bg-scrolled: rgba(4, 12, 17, 0.9);
 
-    /* Layout */
-    --container-width: 1200px;
-    --navbar-height: 80px;
-    --radius: 10px;
-    --radius-lg: 20px;
+    --container-width: 1220px;
+    --navbar-height: 78px;
+    --radius: 8px;
+    --radius-lg: 8px;
 
-    /* Shadows / transitions */
-    --shadow-light: 0 2px 10px rgba(0, 0, 0, 0.1);
-    --shadow-medium: 0 5px 15px rgba(158, 102, 136, 0.2);
-    --shadow-strong: 0 20px 60px rgba(0, 0, 0, 0.3);
-    --transition: all 0.3s ease;
+    --shadow-light: 0 1px 0 rgba(255, 255, 255, 0.08);
+    --shadow-medium: 0 18px 55px rgba(0, 0, 0, 0.34), 0 0 34px rgba(84, 245, 214, 0.1);
+    --shadow-strong: 0 28px 90px rgba(0, 0, 0, 0.5), 0 0 70px rgba(124, 92, 255, 0.12);
+    --transition: 220ms cubic-bezier(.2, .7, .2, 1);
 
-    /* Sizing */
-    --profile-size: 350px;
+    --profile-size: clamp(180px, 24vw, 330px);
 }
 
-/* Dark theme overrides */
-[data-theme="dark"] {
-    --text: #faf5f9;
-    --background: #1a1618;
-    --primary: #18718b;
-    --secondary: #5c504b;
-    --accent: #74684a;
-    --navbar-bg: rgba(26, 22, 24, 0.7);
-    --navbar-bg-scrolled: rgba(26, 22, 24, 0.95);
+[data-theme="light"] {
+    --text: #071318;
+    --muted: #52636f;
+    --background: #edf8f8;
+    --surface: rgba(255, 255, 255, 0.76);
+    --surface-strong: rgba(255, 255, 255, 0.94);
+    --primary: #009d8d;
+    --secondary: #5b46d9;
+    --accent: #d28a00;
+    --line: rgba(10, 45, 52, 0.14);
+    --navbar-bg: rgba(236, 250, 250, 0.72);
+    --navbar-bg-scrolled: rgba(249, 253, 253, 0.92);
 }
 
 /* ===============================
@@ -58,11 +61,34 @@ html {
 }
 
 body {
-    font-family: 'Playpen Sans Deva', sans-serif;
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     color: var(--text);
-    background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+    background:
+        radial-gradient(circle at 12% 10%, rgba(84, 245, 214, 0.22), transparent 30vw),
+        radial-gradient(circle at 86% 4%, rgba(124, 92, 255, 0.26), transparent 34vw),
+        radial-gradient(circle at 50% 110%, rgba(255, 207, 90, 0.16), transparent 34vw),
+        linear-gradient(135deg, #04090d 0%, var(--background) 46%, #0d111f 100%);
     min-height: 100vh;
     padding-top: var(--navbar-height);
     line-height: 1.6;
-    transition: var(--transition);
+    transition: color var(--transition), background var(--transition);
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .9), transparent 78%);
+}
+
+::selection {
+    color: #001316;
+    background: var(--primary);
 }
