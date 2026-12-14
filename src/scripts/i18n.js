@@ -1,7 +1,7 @@
 // --- Load translations from JSON file ---
 async function getTranslations() {
     try {
-        const res = await fetch("./src/scripts/data.json");
+        const res = await fetch("./src/scripts/data.json?v=2027-1");
         if (!res.ok) throw new Error(`HTTP Error ${res.status}`);
         return await res.json();
     } catch (error) {
