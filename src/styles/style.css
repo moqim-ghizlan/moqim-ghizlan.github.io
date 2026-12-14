@@ -935,8 +935,10 @@ footer {
 .navbar-logo {
     display: grid;
     place-items: center;
-    width: 48px;
+    width: auto;
+    min-width: 64px;
     height: 48px;
+    padding: 0 10px;
     border: 1px solid rgba(84, 245, 214, 0.35);
     border-radius: var(--radius);
     color: var(--text);
@@ -948,6 +950,12 @@ footer {
 .navbar-logo:hover {
     color: var(--primary);
     transform: translateY(-2px);
+}
+
+.navbar-logo img {
+    display: block;
+    height: 34px;
+    width: auto;
 }
 
 .navbar-menu {
